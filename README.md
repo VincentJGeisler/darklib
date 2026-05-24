@@ -1,13 +1,6 @@
 # SharpCap Dark Library Generator
 
-A Python GUI application for generating SharpCap dark library sequence scripts (.scs files).
-
-## Features
-
-- Simple tkinter-based GUI
-- Configure exposure times, gain values, and temperature
-- Automatically generates properly formatted .scs files
-- Iterates by gain first, then exposure time (optimizes for minimal gain changes)
+A simple Python GUI for generating SharpCap dark library sequence scripts (.scs files).
 
 ## Requirements
 
@@ -16,16 +9,16 @@ A Python GUI application for generating SharpCap dark library sequence scripts (
 
 ## Usage
 
-### Running the Application
+Run the script:
 
 ```bash
-./run.py
+./darklib_generator.py
 ```
 
 Or:
 
 ```bash
-/opt/anaconda3/envs/python312/bin/python3.12 -m darklibgen
+/opt/anaconda3/envs/python312/bin/python3.12 darklib_generator.py
 ```
 
 ### Input Format
@@ -36,8 +29,6 @@ Or:
    2
    5
    10
-   15
-   20
    ```
 
 2. **Gain Values**: Enter one gain value per line
@@ -47,19 +38,13 @@ Or:
    300
    ```
 
-3. **Temperature**: Use the slider to select temperature from 0 to -20°C (default: -14°C)
+3. **Temperature**: Use the slider to select temperature from -20 to 0°C (default: -14°C)
+
+4. Click **Generate .scs File** to save the script
 
 ### Output
 
-Click "Generate .scs File" to create a SharpCap sequence file. The generated script will:
-
-- Cool down to the specified temperature before each capture
-- Iterate through all exposure times for each gain value
-- Create master dark frames from 10 frames per configuration
-
-### Example Output
-
-For times [1, 2, 5] and gains [120, 200] at -14°C:
+The generated script iterates through all exposure times for each gain value:
 
 ```
 SEQUENCE
@@ -75,28 +60,8 @@ SEQUENCE
 END SEQUENCE
 ```
 
-## Project Structure
+## Files
 
-```
-darklibgenerator/
-├── darklibgen/           # Main package
-│   ├── __init__.py       # Package marker
-│   ├── __main__.py       # Entry point
-│   ├── app.py            # GUI implementation
-│   ├── constants.py      # Configuration constants
-│   ├── generator.py      # Script generation logic
-│   └── validators.py     # Input validation
-├── run.py                # Convenience launcher
-├── darks.scs             # Example template file
-└── README.md             # This file
-```
-
-## Development
-
-The code is organized into separate concerns:
-
-- **constants.py**: Configuration values (defaults, limits)
-- **validators.py**: Input parsing and validation (pure functions)
-- **generator.py**: Script generation (pure functions, no GUI dependencies)
-- **app.py**: tkinter GUI and event handling
-- **__main__.py**: Application entry point
+- `darklib_generator.py` - Main application (standalone, single file)
+- `darks.scs` - Example template file
+- `README.md` - This file
