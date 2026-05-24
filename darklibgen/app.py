@@ -62,8 +62,9 @@ class DarkLibGeneratorApp:
             command=self._on_generate,
             bg="#4CAF50",
             fg="white",
-            padx=10,
-            pady=5
+            font=("Arial", 12, "bold"),
+            padx=20,
+            pady=10
         ).pack(side=tk.LEFT, padx=5)
 
     def _on_temp_change(self, value: str) -> None:
@@ -85,7 +86,8 @@ class DarkLibGeneratorApp:
 
             file_path = filedialog.asksaveasfilename(
                 defaultextension=".scs",
-                filetypes=[("SharpCap Script", "*.scs"), ("All Files", "*.*")]
+                filetypes=[("SharpCap Script", "*.scs"), ("All Files", "*.*")],
+                initialfile="dark_library.scs"
             )
 
             if file_path:
