@@ -1,27 +1,47 @@
 # SharpCap Dark Library Generator
 
-A simple Python GUI for generating SharpCap dark library sequence scripts (.scs files).
+A simple GUI application for generating SharpCap dark library sequence scripts (.scs files).
 
-## Requirements
+## Download
 
-- Python 3.12 (available in `/opt/anaconda3/envs/python312/`)
-- tkinter (included with Python)
+### Windows Users (Recommended)
 
-## Usage
+Download the latest `DarkLibGenerator.exe` from the [Releases](https://github.com/VincentJGeisler/darklib/releases) page or [Actions](https://github.com/VincentJGeisler/darklib/actions) artifacts.
 
-Run the script:
+**No installation required** - just run the .exe file.
 
+### Running from Source (All Platforms)
+
+If you prefer to run from source or are on macOS/Linux:
+
+**Requirements:**
+- Python 3.8 or newer
+- tkinter (usually included with Python)
+
+**Run:**
 ```bash
+python darklib_generator.py
+```
+
+Or make it executable:
+```bash
+chmod +x darklib_generator.py
 ./darklib_generator.py
 ```
 
-Or:
-
+**Note for Linux users:** If tkinter is not installed:
 ```bash
-/opt/anaconda3/envs/python312/bin/python3.12 darklib_generator.py
+# Ubuntu/Debian
+sudo apt-get install python3-tk
+
+# Fedora
+sudo dnf install python3-tkinter
+
+# Arch
+sudo pacman -S tk
 ```
 
-### Input Format
+## Usage
 
 1. **Exposure Times**: Enter one exposure time per line (in seconds)
    ```
@@ -42,7 +62,7 @@ Or:
 
 4. Click **Generate .scs File** to save the script
 
-### Output
+## Output Format
 
 The generated script iterates through all exposure times for each gain value:
 
@@ -60,8 +80,13 @@ SEQUENCE
 END SEQUENCE
 ```
 
+This ordering minimizes gain changes during capture, keeping the camera at one gain setting while cycling through all exposure times.
+
 ## Files
 
 - `darklib_generator.py` - Main application (standalone, single file)
 - `darks.scs` - Example template file
-- `README.md` - This file
+
+## License
+
+Copyright © 2026 Vince Geisler. All rights reserved.
