@@ -60,11 +60,11 @@ class DarkLibGeneratorApp:
             button_frame,
             text="Generate .scs File",
             command=self._on_generate,
-            bg="#4CAF50",
-            fg="white",
-            font=("Arial", 12, "bold"),
-            padx=20,
-            pady=10
+            font=("Arial", 14, "bold"),
+            padx=30,
+            pady=15,
+            relief=tk.RAISED,
+            borderwidth=3
         ).pack(side=tk.LEFT, padx=5)
 
     def _on_temp_change(self, value: str) -> None:
