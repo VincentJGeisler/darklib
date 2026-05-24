@@ -39,3 +39,8 @@ Thumbs.db
 # Generated files
 *.scs
 !darks.scs
+
+# PyInstaller
+build/
+dist/
+*.spec
